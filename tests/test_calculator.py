@@ -28,3 +28,24 @@ def test_divide():
 def test_divide_by_zero():
     with pytest.raises(ZeroDivisionError):
         divide(1, 0)
+
+
+def test_repl_addition():
+    import subprocess
+    result = subprocess.run(
+        ["python", "-m", "src.calculator"],
+        input="2 + 3\nquit\n",
+        capture_output=True,
+        text=True
+    )
+    assert "5.0" in result.stdout
+
+def test_repl_division():
+    import subprocess
+    result = subprocess.run(
+        ["python", "-m", "src.calculator"],
+        input="10 / 2\nquit\n",
+        capture_output=True,
+        text=True
+    )
+    assert "5.0" in result.stdout
