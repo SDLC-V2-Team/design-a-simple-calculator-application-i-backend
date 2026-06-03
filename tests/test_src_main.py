@@ -72,3 +72,11 @@ def test_repl_keyboard_interrupt(monkeypatch, capsys):
     repl()
     captured = capsys.readouterr().out
     assert "Goodbye!" in captured
+
+
+def test_repl_quit_command(monkeypatch, capsys):
+    """Entering 'quit' should print goodbye and exit."""
+    _set_mocks(monkeypatch, ["quit"])
+    repl()
+    captured = capsys.readouterr().out
+    assert "Goodbye!" in captured

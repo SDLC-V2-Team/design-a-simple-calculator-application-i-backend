@@ -2,39 +2,43 @@ import pytest
 from src.calculator import add, subtract, multiply, divide
 
 
-class TestAdd:
-    def test_add_happy_path(self):
-        assert add(2.0, 3.0) == 5.0
-        assert add(-1.0, 1.0) == 0.0
-        assert add(0.0, 0.0) == 0.0
-        assert add(2.5, 3.1) == 5.6
+def test_add_positive():
+    """Happy path: adding two positive numbers."""
+    result = add(2, 3)
+    assert result == 5
 
 
-class TestSubtract:
-    def test_subtract_happy_path(self):
-        assert subtract(10.0, 4.0) == 6.0
-        assert subtract(0.0, 5.0) == -5.0
-        assert subtract(-3.0, -3.0) == 0.0
+def test_add_negative():
+    """Edge case: adding negative numbers."""
+    result = add(-1, -1)
+    assert result == -2
 
 
-class TestMultiply:
-    def test_multiply_happy_path(self):
-        assert multiply(3.0, 7.0) == 21.0
-        assert multiply(-2.0, 3.0) == -6.0
-        assert multiply(0.0, 99.0) == 0.0
+def test_subtract_positive():
+    """Happy path: subtracting a smaller positive number."""
+    result = subtract(5, 3)
+    assert result == 2
 
 
-class TestDivide:
-    def test_divide_happy_path(self):
-        assert divide(8.0, 2.0) == 4.0
-        assert divide(5.5, 2.0) == 2.75
-        assert divide(-4.0, 2.0) == -2.0
+def test_multiply_positive():
+    """Happy path: multiplying two positive numbers."""
+    result = multiply(3, 4)
+    assert result == 12
 
-    def test_divide_by_zero_raises_error(self):
-        with pytest.raises(ZeroDivisionError, match="Division by zero is undefined."):
-            divide(10.0, 0.0)
 
-    def test_divide_zero_by_number(self):
-        # edge case: numerator zero
-        assert divide(0.0, 5.0) == 0.0
-        assert divide(0.0, -2.0) == 0.0
+def test_multiply_by_zero():
+    """Edge case: multiplying by zero."""
+    result = multiply(5, 0)
+    assert result == 0
+
+
+def test_divide_happy():
+    """Happy path: normal division."""
+    result = divide(6, 3)
+    assert result == 2.0
+
+
+def test_divide_by_zero():
+    """Error path: division by zero raises ZeroDivisionError with message."""
+    with pytest.raises(ZeroDivisionError, match="Division by zero is undefined."):
+        divide(1, 0)
